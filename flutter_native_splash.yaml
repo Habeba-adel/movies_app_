@@ -1,0 +1,10 @@
+flutter_native_splash:
+  color: "#121312"
+  image: assets/iamges/logo_splash.png
+  branding: assets/iamges/route_branding.png
+  branding_mode: bottom
+
+  android_12:
+    color: "#121312"
+    image: assets/iamges/logo_splash.png
+    branding: assets/iamges/route_branding.png
