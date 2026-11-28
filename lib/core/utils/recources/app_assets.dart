@@ -12,11 +12,12 @@ abstract class AppAssets {
   static const String avatar9 = 'assets/images/avatar_9.png';
 
 
-  static const String onBoarding1917 = 'assets/images/onBoarding_1917.jpg';
-  static const String onBoardingAvengers = 'assets/images/onBoarding_Avengers.jpg';
-  static const String onBoardingBadBoys = 'assets/images/onBoarding_badBoys.jpg';
-  static const String onBoardingDrStrange = 'assets/images/onboarding_drStrange.jpg';
-  static const String onBoardingOppenheimer = 'assets/images/onBoarding_oppenheimer.jpg';
+  static const String onBoarding1917 = 'assets/images/onBoarding_1917.png';
+  static const String onBoardingAvengers = 'assets/images/onBoarding_avengers.png';
+  static const String onBoardingBadBoys = 'assets/images/onBoarding_badboys.png';
+  static const String onBoardingDrStrange = 'assets/images/onBoarding_drstrange.png';
+  static const String onBoardingOppenheimer = 'assets/images/onBoarding_oppenheimer.png';
+  static const String moviesPosters ='assets/images/Movies_Posters.png';
 
 
   static const String breakImg = 'assets/images/break.png';
