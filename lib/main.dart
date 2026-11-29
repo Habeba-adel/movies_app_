@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app_c20/ui/onBoarding_screen.dart';
+import 'package:movies_app_c20/ui/home/home_layout.dart';
+
 void main() {
   runApp(const MoviesApp());
 }
@@ -9,7 +10,7 @@ class MoviesApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: OnBoarding(),
+      home: HomeLayout(),
     );
   }
 }

@@ -26,4 +26,5 @@ abstract class AppAssets {
   static const String logoSplash = 'assets/images/logo_splash.png';
   static const String routeBranding = 'assets/images/route_branding.png';
   static const String supervisedBy = 'assets/images/Supervised_by.png';
+  static const String homeAvailableNow = 'assets/images/avaliable_now.png';
 }
