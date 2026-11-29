@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_buttons.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_model.dart';
+import 'package:movies_app_c20/ui/onboarding/text_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/utils/recources/app_colors.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -48,14 +51,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
+  String _getPrimaryButtonText(int index, int totalCount) {
+    if (index == 0) return 'Explore Now';
+    if (index == totalCount - 1) return 'Finish';
+    return 'Next';
+  }
+
   @override
   Widget build(BuildContext context) {
     final items = OnboardingModel.onboardingList;
-    final isLastPage = _currentIndex == items.length - 1;
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF121312),
+      backgroundColor: AppColor.blackColor,
       body: PageView.builder(
         controller: _pageController,
         itemCount: items.length,
@@ -66,92 +74,129 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         },
         itemBuilder: (context, index) {
           final item = items[index];
-          return Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: BoxDecoration(gradient: item.gradient),
-            child: Stack(
-              children: [
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: screenHeight * 0.78,
-                  child: Image.asset(
-                    item.image,
-                    fit: BoxFit.cover,
+          final bool isFirstPage = index == 0;
+          final bool isLastPage = index == items.length - 1;
+
+          final titleStyle = isFirstPage
+              ? AppTextStyles.onboardingTitle_1
+              : AppTextStyles.onboardingTitle;
+
+          final descriptionStyle = isFirstPage
+              ? AppTextStyles.onboardingDescription_1
+              : AppTextStyles.onboardingDescription;
+
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              // 1. خلفية سوداء كاملة
+              Container(color: AppColor.blackColor),
+
+              // 2. الصورة: تصغير خفيف في آخر صفحة ليظهر حرف 1 كاملاً دون قص جانبي
+              Align(
+                alignment: Alignment.topCenter,
+                child: ClipRect(
+                  child: Transform.scale(
+                    scale: isLastPage ? 0.94 : 1.0,
                     alignment: Alignment.topCenter,
+                    child: Image.asset(
+                      item.image,
+                      width: double.infinity,
+                      height: isLastPage
+                          ? screenHeight * 0.78
+                          : screenHeight * 0.72,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Center(
+                          child: Icon(
+                            Icons.broken_image,
+                            color: AppColor.whiteColor.withValues(alpha: 0.5),
+                            size: 48,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
+              ),
 
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: screenHeight * 0.78,
+              // 3. تدرج لوني مخصص من الموديل
+              if (item.gradient != null)
+                Positioned.fill(
                   child: IgnorePointer(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        gradient:
-                            item.gradient ??
-                            const LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [Colors.transparent, Color(0xFF121312)],
-                            ),
+                        gradient: item.gradient,
                       ),
                     ),
                   ),
                 ),
 
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF121312),
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(32),
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          item.title,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        if (item.description != null) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            item.description!,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 14,
-                              height: 1.4,
-                            ),
-                          ),
+              // 4. تدرج سفلي يدمج نهاية الصورة مع الأسود بسلاسة قبل الكارت
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0.0, 0.52, 0.74, 1.0],
+                        colors: [
+                          Colors.transparent,
+                          Colors.transparent,
+                          AppColor.blackColor.withValues(alpha: 0.85),
+                          AppColor.blackColor,
                         ],
-                        const SizedBox(height: 20),
-                        OnboardingButtons(
-                          text: isLastPage ? 'Finish' : 'Next',
-                          showBack: _currentIndex > 0,
-                          onPrimaryPressed: _onNext,
-                          onBackPressed: _onBack,
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+
+              // 5. الجزء السفلي (الكارت الأسود في الصفحات بعد الأولى، وبدون كارت في الأولى)
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                  decoration: BoxDecoration(
+                    color: isFirstPage
+                        ? Colors.transparent
+                        : AppColor.blackColor,
+                    borderRadius: isFirstPage
+                        ? BorderRadius.zero
+                        : const BorderRadius.vertical(
+                      top: Radius.circular(32),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.title,
+                        textAlign: TextAlign.center,
+                        style: titleStyle,
+                      ),
+                      if (item.description != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          item.description!,
+                          textAlign: TextAlign.center,
+                          style: descriptionStyle,
+                        ),
+                      ],
+                      const SizedBox(height: 20),
+                      OnboardingButtons(
+                        text: _getPrimaryButtonText(index, items.length),
+                        showBack: _currentIndex > 0,
+                        onPrimaryPressed: _onNext,
+                        onBackPressed: _onBack,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           );
         },
       ),
