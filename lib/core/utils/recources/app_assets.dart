@@ -11,16 +11,14 @@ abstract class AppAssets {
   static const String avatar8 = 'assets/images/avatar_8.png';
   static const String avatar9 = 'assets/images/avatar_9.png';
 
-  static const String onBoarding_1 = "assets/images/onboarding_1.png";
-  static const String onBoarding1917_6 = 'assets/images/onBoarding_1917.jpg';
-  static const String onBoardingAvengers_2 =
-      'assets/images/onBoarding_Avengers.jpg';
-  static const String onBoardingBadBoys_4 =
-      'assets/images/onBoarding_badBoys.jpg';
-  static const String onBoardingDrStrange_5 =
-      'assets/images/onboarding_drStrange.jpg';
-  static const String onBoardingOppenheimer_3 =
-      'assets/images/onBoarding_oppenheimer.jpg';
+
+  static const String onBoarding1917 = 'assets/images/onBoarding_1917.png';
+  static const String onBoardingAvengers = 'assets/images/onBoarding_avengers.png';
+  static const String onBoardingBadBoys = 'assets/images/onBoarding_badboys.png';
+  static const String onBoardingDrStrange = 'assets/images/onBoarding_drstrange.png';
+  static const String onBoardingOppenheimer = 'assets/images/onBoarding_oppenheimer.png';
+  static const String moviesPosters ='assets/images/Movies_Posters.png';
+
 
   static const String breakImg = 'assets/images/break.png';
   static const String forgotPasswordBro = 'assets/images/Forgot password-bro 1.png';
@@ -28,4 +26,5 @@ abstract class AppAssets {
   static const String logoSplash = 'assets/images/logo_splash.png';
   static const String routeBranding = 'assets/images/route_branding.png';
   static const String supervisedBy = 'assets/images/Supervised_by.png';
+  static const String homeAvailableNow = 'assets/images/avaliable_now.png';
 }
