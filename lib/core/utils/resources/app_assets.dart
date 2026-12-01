@@ -1,6 +1,5 @@
 abstract class AppAssets {
 
-
   static const String avatar1 = 'assets/images/avatar_1.png';
   static const String avatar2 = 'assets/images/avatar_2.png';
   static const String avatar3 = 'assets/images/avatar_3.png';
@@ -11,7 +10,6 @@ abstract class AppAssets {
   static const String avatar8 = 'assets/images/avatar_8.png';
   static const String avatar9 = 'assets/images/avatar_9.png';
 
-
   static const String onBoarding1917 = 'assets/images/onBoarding_1917.png';
   static const String onBoardingAvengers = 'assets/images/onBoarding_avengers.png';
   static const String onBoardingBadBoys = 'assets/images/onBoarding_badboys.png';
@@ -19,11 +17,18 @@ abstract class AppAssets {
   static const String onBoardingOppenheimer = 'assets/images/onBoarding_oppenheimer.png';
   static const String moviesPosters ='assets/images/Movies_Posters.png';
 
-
   static const String breakImg = 'assets/images/break.png';
   static const String forgotPasswordBro = 'assets/images/Forgot password-bro 1.png';
   static const String homeWatchNow = 'assets/images/home_watchNow.png';
   static const String logoSplash = 'assets/images/logo_splash.png';
   static const String routeBranding = 'assets/images/route_branding.png';
   static const String supervisedBy = 'assets/images/Supervised_by.png';
+
+  static const String emailIcon = 'assets/icons/email.svg';
+  static const String nameIcon = 'assets/icons/name.svg';
+  static const String passwordIcon = 'assets/icons/password.svg';
+  static const String phoneIcon = 'assets/icons/phone.svg';
+  static const String googleIcon = 'assets/icons/google.svg';
+  static const String arabic = 'assets/images/arabic.svg';
+  static const String english = 'assets/images/english.svg';
 }
