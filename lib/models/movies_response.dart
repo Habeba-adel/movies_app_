@@ -17,7 +17,6 @@ class MoviesResponse {
 class MoviesData {
   final int? movieCount;
   final List<Movie> movies;
-
   MoviesData({this.movieCount, this.movies = const []});
 
   factory MoviesData.fromJson(Map<String, dynamic> json) => MoviesData(

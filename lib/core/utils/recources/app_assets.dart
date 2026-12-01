@@ -20,7 +20,7 @@ abstract class AppAssets {
   static const String moviesPosters ='assets/images/Movies_Posters.png';
 
 
-  static const String breakImg = 'assets/images/break.png';
+  static const String emptySearch ='assets/images/Empty_search.png';
   static const String forgotPasswordBro = 'assets/images/Forgot password-bro 1.png';
   static const String homeWatchNow = 'assets/images/home_watchNow.png';
   static const String logoSplash = 'assets/images/logo_splash.png';

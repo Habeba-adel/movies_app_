@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:movies_app_c20/ui/explore/explore_tap.dart';
+import 'package:movies_app_c20/ui/home/search_tap/repo_implements.dart';
+import 'package:movies_app_c20/ui/home/search_tap/search_view_model.dart';
 import '../../api/movies_api.dart';
 import '../../core/cubit/movies_cubit.dart';
+import '../../core/cubit/search_cubit.dart';
 import '../../core/utils/recources/app_colors.dart';
 import '../../core/utils/recources/genres_loading.dart';
 import '../../models/movies_model.dart';
+import 'explore/explore_tap.dart';
 import 'home_tap.dart';
+import 'movie_details_home.dart';
 
 
 class HomeLayout extends StatefulWidget {
@@ -28,7 +32,8 @@ class _HomeLayoutState extends State<HomeLayout> {
 
   late final MoviesCubit _availableCubit;
   late final MoviesCubit _homeGenreCubit;
-  late final MoviesCubit _browseCubit;
+  late final MoviesCubit _exploreCubit;
+  late final SearchCubit _searchCubit;
 
   @override
   void initState() {
@@ -36,8 +41,9 @@ class _HomeLayoutState extends State<HomeLayout> {
     final api = MoviesApi();
     _availableCubit = MoviesCubit(api)..loadAvailable();
     _homeGenreCubit = MoviesCubit(api);
-    _browseCubit = MoviesCubit(api);
+    _exploreCubit = MoviesCubit(api);
     _loadGenres();
+    _searchCubit = SearchCubit(MoviesRepositoryImpl(api));
   }
 
   Future<void> _loadGenres() async {
@@ -56,15 +62,16 @@ class _HomeLayoutState extends State<HomeLayout> {
       _exploreGenre = firstGenre;
     });
     _homeGenreCubit.loadGenre(_homeGenre, limit: 5);
-    _browseCubit.loadGenre(_exploreGenre);
+    _exploreCubit.loadGenre(_exploreGenre);
   }
 
   @override
   void dispose() {
     _availableCubit.close();
     _homeGenreCubit.close();
-    _browseCubit.close();
+    _exploreCubit.close();
     super.dispose();
+    _searchCubit.close();
   }
 
   void _onTabTap(int i) {
@@ -81,9 +88,13 @@ class _HomeLayoutState extends State<HomeLayout> {
   }
 
   void _openDetails(Movie movie) {
-    //movie details
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MovieDetailsHome(movieId: movie.id),
+      ),
+      );
   }
-
   Widget _buildTabState({
     required MoviesState state,
     required Widget Function(List<Movie> movies) onSuccess,
@@ -148,22 +159,33 @@ class _HomeLayoutState extends State<HomeLayout> {
               availableMovies: available.movies,
               genreTitle: _homeGenre,
               genreMovies: genre.movies,
-              onMovieTap: _openDetails,
+              onMovieTap:  _openDetails,
               onSeeMore: () {
                 setState(() {
                   _exploreGenre = _homeGenre;
                   _index = 2;
                 });
-                _browseCubit.loadGenre(_exploreGenre);
+                _exploreCubit.loadGenre(_exploreGenre);
               },
             );
           },
         ),
       ),
-      const SizedBox(), // Search
-      // Browse
+      // Search
+      BlocBuilder<SearchCubit, SearchState>(
+        bloc: _searchCubit,
+        builder: (_, state) => SearchTab(
+          status: state.status,
+          movies: state.movies,
+          error: state.error,
+          onQueryChanged: _searchCubit.search,
+          onRetry: _searchCubit.retry,
+          onMovieTap: _openDetails,
+        ),
+      ),
+      // Explore
       BlocBuilder<MoviesCubit, MoviesState>(
-        bloc: _browseCubit,
+        bloc: _exploreCubit,
         builder: (_, state) => _buildTabState(
           state: state,
           onSuccess: (movies) => ExploreTab(
@@ -173,7 +195,7 @@ class _HomeLayoutState extends State<HomeLayout> {
             onMovieTap: _openDetails,
             onGenreSelected: (g) {
               setState(() => _exploreGenre = g);
-              _browseCubit.loadGenre(g);
+              _exploreCubit.loadGenre(g);
             },
           ),
         ),
@@ -239,3 +261,5 @@ class CustomBottomBar extends StatelessWidget {
     );
   }
 }
+
+

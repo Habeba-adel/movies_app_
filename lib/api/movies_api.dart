@@ -4,7 +4,6 @@ import '../models/movies_response.dart';
 class MoviesApi {
   final Dio dio = Dio();
   final String baseUrl = "https://movies-api.accel.li";
-
   static const String listMoviesPath = "/api/v2/list_movies.json";
   static const String movieDetailsPath = "/api/v2/movie_details.json";
   static const String movieSuggestionsPath = "/api/v2/movie_suggestions.json";
@@ -17,7 +16,6 @@ class MoviesApi {
     );
   }
 
-
   Future<MoviesResponse> getAvailableNow({int limit = 10}) async {
     Response response = await dio.get(
       listMoviesPath,
@@ -25,33 +23,28 @@ class MoviesApi {
     );
     return MoviesResponse.fromJson(response.data);
   }
-//genre
+//genre(movies category)
   Future<MoviesResponse> getMoviesByGenre({
     required String genre,
     int limit = 20,
     int page = 1,
   }) async {
-    Response response = await dio.get(
-      listMoviesPath,
+    Response response = await dio.get(listMoviesPath,
       queryParameters: {"genre": genre, "limit": limit, "page": page},
     );
     return MoviesResponse.fromJson(response.data);
   }
-
-
   // Search
   Future<MoviesResponse> getSearch({required String query}) async {
-    Response response = await dio.get(
-      listMoviesPath,
+    Response response = await dio.get(listMoviesPath,
       queryParameters: {"query_term": query},
     );
     return MoviesResponse.fromJson(response.data);
   }
 
-  // Details
+  // Movie Details
   Future<MovieDetailsResponse> getMovieDetails(int movieId) async {
-    Response response = await dio.get(
-      movieDetailsPath,
+    Response response = await dio.get(movieDetailsPath,
       queryParameters: {
         "movie_id": movieId,
         "with_images": true,
@@ -61,10 +54,9 @@ class MoviesApi {
     return MovieDetailsResponse.fromJson(response.data);
   }
 
-  // Similar
+  // Similar inside movie details screen
   Future<MoviesResponse> getSuggestions(int movieId) async {
-    Response response = await dio.get(
-      movieSuggestionsPath,
+    Response response = await dio.get(movieSuggestionsPath,
       queryParameters: {"movie_id": movieId},
     );
     return MoviesResponse.fromJson(response.data);

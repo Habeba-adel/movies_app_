@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../api/movies_api.dart';
 import '../../models/movies_model.dart';
 import '../../models/movies_postman.dart';
-import '../../models/movies_response.dart';
 
 enum DetailsStatus { loading, success, error }
 
@@ -28,14 +27,12 @@ class DetailsCubit extends Cubit<DetailsState> {
   Future<void> load(int movieId) async {
     emit(const DetailsState(status: DetailsStatus.loading));
     try {
-      final results = await Future.wait([
-        _api.getMovieDetails(movieId),
-        _api.getSuggestions(movieId),
-      ]);
-      final details = results[0] as MovieDetailsResponse;
-      final similar = results[1] as MoviesResponse;
+      final detailsFuture = _api.getMovieDetails(movieId);
+      final suggestionsFuture = _api.getSuggestions(movieId);
+      final details = await detailsFuture;
+      final similar = await suggestionsFuture;
       if (isClosed) return;
-
+//error
       final movie = details.data?.movie;
       if (movie == null) {
         emit(DetailsState(
@@ -44,6 +41,7 @@ class DetailsCubit extends Cubit<DetailsState> {
         ));
         return;
       }
+      //success
       emit(DetailsState(
         status: DetailsStatus.success,
         movie: movie,
