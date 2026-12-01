@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app_c20/ui/onboarding/onboarding_screen.dart';
+import 'package:movies_app_c20/ui/home/home_layout.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 // استوردي هنا شاشة Home أو Login اللي هتروحي عليها بعد الـ Onboarding
 
@@ -21,9 +22,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: isOnboardingSeen
-          ? const Placeholder() // بدّلي Placeholder بشاشة Home أو Login
-          : const OnboardingScreen(),
+     home:HomeLayout() ,
     );
   }
 }
+

@@ -16,7 +16,7 @@ class OnboardingModel {
 
   static final List<OnboardingModel> onboardingList = [
     OnboardingModel(
-      image: AppAssets.onBoarding_1,
+      image: AppAssets.moviesPosters,
       title: "Find Your Next Favorite Movie Here",
       description:
           "Get access to a huge library of movies to suit all tastes. You will surely like it.",
@@ -33,7 +33,7 @@ class OnboardingModel {
       ),
     ),
     OnboardingModel(
-      image: AppAssets.onBoardingAvengers_2,
+      image: AppAssets.onBoardingAvengers,
       title: "Discover Movies",
       description:
           "Explore a vast collection of movies in all qualities and genres. Find your next favorite film with ease.",
@@ -48,7 +48,7 @@ class OnboardingModel {
       ),
     ),
     OnboardingModel(
-      image: AppAssets.onBoardingOppenheimer_3,
+      image: AppAssets.onBoardingOppenheimer,
       title: "Explore All Genres",
       description:
           "Discover movies from every genre, in all available qualities. Find something new and exciting to watch every day.",
@@ -63,7 +63,7 @@ class OnboardingModel {
       ),
     ),
     OnboardingModel(
-      image: AppAssets.onBoardingBadBoys_4,
+      image: AppAssets.onBoardingBadBoys,
       title: "Create Watchlists",
       description:
           "Save movies to your watchlist to keep track of what you want to watch next. Enjoy films in various qualities and genres.",
@@ -78,7 +78,7 @@ class OnboardingModel {
       ),
     ),
     OnboardingModel(
-      image: AppAssets.onBoardingDrStrange_5,
+      image: AppAssets.onBoardingDrStrange,
       title: "Rate, Review, and Learn",
       description:
           "Share your thoughts on the movies you've watched. Dive deep into film details and help others discover great movies with your reviews.",
@@ -93,7 +93,7 @@ class OnboardingModel {
       ),
     ),
     OnboardingModel(
-      image: AppAssets.onBoarding1917_6,
+      image: AppAssets.onBoarding1917,
       title: "Start Watching Now",
       gradient: LinearGradient(
         begin: Alignment.topCenter,
