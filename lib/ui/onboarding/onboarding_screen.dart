@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app_c20/core/utils/recources/app_assets.dart';
+import 'package:movies_app_c20/core/utils/recources/app_routes.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_buttons.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_model.dart';
 import 'package:movies_app_c20/ui/onboarding/text_style.dart';
@@ -33,7 +35,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
       if (!mounted) return;
       // هنا التنقل للشاشة اللي بعد الـ Onboarding (مثلاً Login أو Home)
-      // Navigator.pushReplacementNamed(context, '/home');
+     Navigator.pushNamed(context,AppRoutes.homeRouteName);
     } else {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),

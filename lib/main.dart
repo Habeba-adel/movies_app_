@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app_c20/ui/home/home_layout.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-// استوردي هنا شاشة Home أو Login اللي هتروحي عليها بعد الـ Onboarding
+import 'core/utils/recources/app_routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // بنشوف هل المستخدم شاف شاشة الـ onboarding قبل كده ولا لأ
   final prefs = await SharedPreferences.getInstance();
   final bool isOnboardingSeen = prefs.getBool('isOnboardingSeen') ?? false;
 
@@ -21,9 +23,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: isOnboardingSeen
-          ? const Placeholder() // بدّلي Placeholder بشاشة Home أو Login
-          : const OnboardingScreen(),
+      // المفروض بعد الـ onboarding تظهر شاشة الـ login screen
+      // بس مؤقتاً هنفتح HomeLayout عشان نجرب الشاشات والربط
+      initialRoute: isOnboardingSeen ? AppRoutes.homeRouteName : '/onboarding',
+      routes: {
+        '/onboarding': (context) => const OnboardingScreen(),
+        AppRoutes.homeRouteName: (context) => const HomeLayout(),
+      },
     );
   }
 }

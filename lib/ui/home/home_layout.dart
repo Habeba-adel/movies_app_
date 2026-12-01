@@ -7,8 +7,9 @@ import '../../core/cubit/movies_cubit.dart';
 import '../../core/utils/recources/app_colors.dart';
 import '../../core/utils/recources/genres_loading.dart';
 import '../../models/movies_model.dart';
+import '../../profile/profile_cubit.dart';
+import '../../profile/profile_tab.dart';
 import 'home_tap.dart';
-
 
 class HomeLayout extends StatefulWidget {
   const HomeLayout({super.key});
@@ -30,6 +31,9 @@ class _HomeLayoutState extends State<HomeLayout> {
   late final MoviesCubit _homeGenreCubit;
   late final MoviesCubit _browseCubit;
 
+  // كيوبيت البروفايل عشان نتحكم في بيانات وتابات البروفايل
+  late final ProfileCubit _profileCubit;
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +41,7 @@ class _HomeLayoutState extends State<HomeLayout> {
     _availableCubit = MoviesCubit(api)..loadAvailable();
     _homeGenreCubit = MoviesCubit(api);
     _browseCubit = MoviesCubit(api);
+    _profileCubit = ProfileCubit();
     _loadGenres();
   }
 
@@ -46,8 +51,7 @@ class _HomeLayoutState extends State<HomeLayout> {
       if (genres.isNotEmpty) {
         _genres = genres;
       }
-    } catch (_) {
-    }
+    } catch (_) {}
     if (!mounted) return;
 
     final firstGenre = _genres.isNotEmpty ? _genres.first : 'Action';
@@ -64,6 +68,7 @@ class _HomeLayoutState extends State<HomeLayout> {
     _availableCubit.close();
     _homeGenreCubit.close();
     _browseCubit.close();
+    _profileCubit.close();
     super.dispose();
   }
 
@@ -96,7 +101,7 @@ class _HomeLayoutState extends State<HomeLayout> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
-            state.error ??'loading error',
+            state.error ?? 'loading error',
             style: const TextStyle(color: Colors.white),
             textAlign: TextAlign.center,
           ),
@@ -178,7 +183,11 @@ class _HomeLayoutState extends State<HomeLayout> {
           ),
         ),
       ),
-      const SizedBox(), // Profile
+      // هنا بنادي على شاشة البروفايل في التاب الرابع
+      BlocProvider<ProfileCubit>.value(
+        value: _profileCubit,
+        child: const ProfileTab(),
+      ),
     ];
 
     return Scaffold(
