@@ -10,10 +10,8 @@ import '../../core/utils/recources/app_colors.dart';
 import '../../core/utils/recources/genres_loading.dart';
 import '../../models/movies_model.dart';
 import '../../profile/profile_cubit.dart';
-import '../../profile/profile_tab.dart';
 import 'explore/explore_tap.dart';
 import 'home_tap.dart';
-import 'movie_details_home.dart';
 
 class HomeLayout extends StatefulWidget {
   const HomeLayout({super.key});
@@ -45,7 +43,6 @@ class _HomeLayoutState extends State<HomeLayout> {
     _availableCubit = MoviesCubit(api)..loadAvailable();
     _homeGenreCubit = MoviesCubit(api);
     _exploreCubit = MoviesCubit(api);
-    _browseCubit = MoviesCubit(api);
     _profileCubit = ProfileCubit();
     _loadGenres();
     _searchCubit = SearchCubit(MoviesRepositoryImpl(api));
@@ -66,7 +63,7 @@ class _HomeLayoutState extends State<HomeLayout> {
       _exploreGenre = firstGenre;
     });
     _homeGenreCubit.loadGenre(_homeGenre, limit: 5);
-    _browseCubit.loadGenre(_exploreGenre);
+
   }
 
   @override
@@ -74,7 +71,6 @@ class _HomeLayoutState extends State<HomeLayout> {
     _availableCubit.close();
     _homeGenreCubit.close();
     _exploreCubit.close();
-    _browseCubit.close();
     _profileCubit.close();
     super.dispose();
     _searchCubit.close();
@@ -187,7 +183,6 @@ class _HomeLayoutState extends State<HomeLayout> {
       ),
       // Explore
       BlocBuilder<MoviesCubit, MoviesState>(
-        bloc: _browseCubit,
         builder: (_, state) => _buildTabState(
           state: state,
           onSuccess: (movies) => ExploreTab(

@@ -301,7 +301,7 @@ class ProfileTab extends StatelessWidget {
                 child: moviesList.isEmpty
                     ? Center(
                   child: Image.asset(
-                    AppAssets.breakImg,
+                    AppAssets.emptySearch,
                     width: width * 0.35,
                     fit: BoxFit.contain,
                   ),
