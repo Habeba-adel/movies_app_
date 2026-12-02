@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app_c20/core/utils/recources/app_assets.dart';
+import 'package:movies_app_c20/core/utils/recources/app_routes.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_buttons.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_model.dart';
 import 'package:movies_app_c20/ui/onboarding/text_style.dart';
@@ -33,7 +35,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
       if (!mounted) return;
       // هنا التنقل للشاشة اللي بعد الـ Onboarding (مثلاً Login أو Home)
-      // Navigator.pushReplacementNamed(context, '/home');
+     Navigator.pushNamed(context,AppRoutes.homeRouteName);
     } else {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
@@ -55,6 +57,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (index == 0) return 'Explore Now';
     if (index == totalCount - 1) return 'Finish';
     return 'Next';
+  }
+
+  double _getBottomHeightRatio(int index, int totalCount) {
+    if (index == 0) return 0.34; // شاشة البوستر الأولى
+    if (index == 1) return 0.27; // أول شاشة بالكارت
+    if (index == totalCount - 1) return 0.239; // آخر شاشة
+    return 0.34; // الثلاث شاشات اللي في النص
   }
 
   @override
@@ -85,13 +94,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ? AppTextStyles.onboardingDescription_1
               : AppTextStyles.onboardingDescription;
 
+          final bottomSectionHeight =
+              screenHeight * _getBottomHeightRatio(index, items.length);
+
           return Stack(
             fit: StackFit.expand,
             children: [
-              // 1. خلفية سوداء كاملة
+
               Container(color: AppColor.blackColor),
 
-              // 2. الصورة: تصغير خفيف في آخر صفحة ليظهر حرف 1 كاملاً دون قص جانبي
+
               Align(
                 alignment: Alignment.topCenter,
                 child: ClipRect(
@@ -120,7 +132,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
 
-              // 3. تدرج لوني مخصص من الموديل
               if (item.gradient != null)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -132,7 +143,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
 
-              // 4. تدرج سفلي يدمج نهاية الصورة مع الأسود بسلاسة قبل الكارت
               Positioned.fill(
                 child: IgnorePointer(
                   child: DecoratedBox(
@@ -153,12 +163,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
 
-              // 5. الجزء السفلي (الكارت الأسود في الصفحات بعد الأولى، وبدون كارت في الأولى)
+
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                  height: bottomSectionHeight,
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
                   decoration: BoxDecoration(
                     color: isFirstPage
                         ? Colors.transparent
@@ -170,22 +181,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        item.title,
-                        textAlign: TextAlign.center,
-                        style: titleStyle,
-                      ),
-                      if (item.description != null) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          item.description!,
-                          textAlign: TextAlign.center,
-                          style: descriptionStyle,
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Text(
+                                item.title,
+                                textAlign: TextAlign.center,
+                                style: titleStyle,
+                              ),
+                              if (item.description != null) ...[
+                                const SizedBox(height: 12),
+                                Text(
+                                  item.description!,
+                                  textAlign: TextAlign.center,
+                                  style: descriptionStyle,
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
-                      ],
-                      const SizedBox(height: 20),
+                      ),
+                      const SizedBox(height: 16),
                       OnboardingButtons(
                         text: _getPrimaryButtonText(index, items.length),
                         showBack: _currentIndex > 0,
