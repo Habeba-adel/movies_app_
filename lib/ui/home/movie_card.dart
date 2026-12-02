@@ -10,6 +10,7 @@ class MovieCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //الفيلم الواحد
     return GestureDetector(
       onTap: movie == null ? null : () => onTap?.call(movie!),
       child: ClipRRect(

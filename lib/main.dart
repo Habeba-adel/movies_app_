@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app_c20/ui/home/home_layout.dart';
 import 'package:movies_app_c20/ui/onboarding/onboarding_screen.dart';
+import 'package:movies_app_c20/ui/home/home_layout.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/utils/recources/app_routes.dart';
 
@@ -23,6 +25,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+     home:HomeLayout() ,
       // المفروض بعد الـ onboarding تظهر شاشة الـ login screen
       // بس مؤقتاً هنفتح HomeLayout عشان نجرب الشاشات والربط
       initialRoute: isOnboardingSeen ? AppRoutes.homeRouteName : '/onboarding',
@@ -33,3 +36,4 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+

@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:movies_app_c20/ui/explore/explore_tap.dart';
+import 'package:movies_app_c20/ui/home/search_tap/repo_implements.dart';
+import 'package:movies_app_c20/ui/home/search_tap/search_view_model.dart';
 import '../../api/movies_api.dart';
 import '../../core/cubit/movies_cubit.dart';
+import '../../core/cubit/search_cubit.dart';
 import '../../core/utils/recources/app_colors.dart';
 import '../../core/utils/recources/genres_loading.dart';
 import '../../models/movies_model.dart';
 import '../../profile/profile_cubit.dart';
 import '../../profile/profile_tab.dart';
+import 'explore/explore_tap.dart';
 import 'home_tap.dart';
+import 'movie_details_home.dart';
 
 class HomeLayout extends StatefulWidget {
   const HomeLayout({super.key});
@@ -29,9 +33,9 @@ class _HomeLayoutState extends State<HomeLayout> {
 
   late final MoviesCubit _availableCubit;
   late final MoviesCubit _homeGenreCubit;
-  late final MoviesCubit _browseCubit;
+  late final MoviesCubit _exploreCubit;
+  late final SearchCubit _searchCubit;
 
-  // كيوبيت البروفايل عشان نتحكم في بيانات وتابات البروفايل
   late final ProfileCubit _profileCubit;
 
   @override
@@ -40,9 +44,11 @@ class _HomeLayoutState extends State<HomeLayout> {
     final api = MoviesApi();
     _availableCubit = MoviesCubit(api)..loadAvailable();
     _homeGenreCubit = MoviesCubit(api);
+    _exploreCubit = MoviesCubit(api);
     _browseCubit = MoviesCubit(api);
     _profileCubit = ProfileCubit();
     _loadGenres();
+    _searchCubit = SearchCubit(MoviesRepositoryImpl(api));
   }
 
   Future<void> _loadGenres() async {
@@ -67,9 +73,11 @@ class _HomeLayoutState extends State<HomeLayout> {
   void dispose() {
     _availableCubit.close();
     _homeGenreCubit.close();
+    _exploreCubit.close();
     _browseCubit.close();
     _profileCubit.close();
     super.dispose();
+    _searchCubit.close();
   }
 
   void _onTabTap(int i) {
@@ -101,7 +109,7 @@ class _HomeLayoutState extends State<HomeLayout> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
-            state.error ?? 'loading error',
+            state.error ??'loading error',
             style: const TextStyle(color: Colors.white),
             textAlign: TextAlign.center,
           ),
@@ -159,14 +167,25 @@ class _HomeLayoutState extends State<HomeLayout> {
                   _exploreGenre = _homeGenre;
                   _index = 2;
                 });
-                _browseCubit.loadGenre(_exploreGenre);
+                _exploreCubit.loadGenre(_exploreGenre);
               },
             );
           },
         ),
       ),
-      const SizedBox(), // Search
-      // Browse
+      // Search
+      BlocBuilder<SearchCubit, SearchState>(
+        bloc: _searchCubit,
+        builder: (_, state) => SearchTab(
+          status: state.status,
+          movies: state.movies,
+          error: state.error,
+          onQueryChanged: _searchCubit.search,
+          onRetry: _searchCubit.retry,
+          onMovieTap: _openDetails,
+        ),
+      ),
+      // Explore
       BlocBuilder<MoviesCubit, MoviesState>(
         bloc: _browseCubit,
         builder: (_, state) => _buildTabState(
@@ -178,16 +197,12 @@ class _HomeLayoutState extends State<HomeLayout> {
             onMovieTap: _openDetails,
             onGenreSelected: (g) {
               setState(() => _exploreGenre = g);
-              _browseCubit.loadGenre(g);
+              _exploreCubit.loadGenre(g);
             },
           ),
         ),
       ),
-      // هنا بنادي على شاشة البروفايل في التاب الرابع
-      BlocProvider<ProfileCubit>.value(
-        value: _profileCubit,
-        child: const ProfileTab(),
-      ),
+      const SizedBox(), // Profile
     ];
 
     return Scaffold(
@@ -248,3 +263,5 @@ class CustomBottomBar extends StatelessWidget {
     );
   }
 }
+
+

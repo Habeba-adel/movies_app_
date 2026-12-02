@@ -12,7 +12,7 @@ class Movie {
   });
 
   factory Movie.fromJson(Map<String, dynamic> json) => Movie(
-    id: json['id'],
+    id: json['id']??0,
     title: json['title'] ?? '',
     rating: (json['rating'] ?? 0).toDouble(),
     imageUrl: json['medium_cover_image'] ?? '',

@@ -32,9 +32,7 @@ class HomeTab extends StatefulWidget {
 class _HomeTabState extends State<HomeTab> {
   final PageController _controller = PageController(viewportFraction: 0.62);
   int _current = 0;
-
-  Color get _bg => AppColor.blackColor;
-
+//image
   String? get _bgUrl => widget.availableMovies.isEmpty
       ? null
       : widget.availableMovies[_current].imageUrl;
@@ -53,7 +51,6 @@ class _HomeTabState extends State<HomeTab> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              ColoredBox(color: _bg),
               if (_bgUrl != null)
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 400),
@@ -63,7 +60,7 @@ class _HomeTabState extends State<HomeTab> {
                     child: Image.network(
                       _bgUrl!,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => ColoredBox(color: _bg),
+                      errorBuilder: (_, __, ___) => ColoredBox(color:  AppColor.blackColor),
                     ),
                   ),
                 ),
@@ -73,9 +70,9 @@ class _HomeTabState extends State<HomeTab> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      _bg.withAlpha(120),
-                      _bg.withAlpha(200),
-                      _bg,
+                      AppColor.blackColor.withAlpha(120),
+                      AppColor.blackColor.withAlpha(200),
+                      AppColor.blackColor,
                     ],
                     stops: const [0.0, 0.5, 0.75],
                   ),
@@ -93,6 +90,7 @@ class _HomeTabState extends State<HomeTab> {
               Image.asset(AppAssets.homeAvailableNow,
                   height: context.height * 0.11, fit: BoxFit.contain),
               SizedBox(height: context.height * 0.01),
+              //available
               FocusedMovie(
                 movies: widget.availableMovies,
                 controller: _controller,
@@ -100,6 +98,7 @@ class _HomeTabState extends State<HomeTab> {
                 onPageChanged: (i) => setState(() => _current = i),
                 onTap: widget.onMovieTap,
               ),
+              //watch now =>see more
               SizedBox(height: context.height * 0.02),
               Image.asset(AppAssets.homeWatchNow,
                   height: context.height * 0.13, fit: BoxFit.contain),

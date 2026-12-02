@@ -23,7 +23,6 @@ class MoviesCubit extends Cubit<MoviesState> {
   final MoviesApi _api;
   int _requestId = 0;
 
-
   // Available Now
   Future<void> loadAvailable({int limit = 10}) =>
       _load(() => _api.getAvailableNow(limit: limit));

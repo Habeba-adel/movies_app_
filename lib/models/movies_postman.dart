@@ -82,9 +82,9 @@ class MovieDetails {
     this.slug,
     this.year,
     this.rating,
-    this.runtime,
+    this.duration,
     this.genres,
-    this.likeCount,
+    this.heart,
     this.descriptionIntro,
     this.descriptionFull,
     this.ytTrailerCode,
@@ -116,9 +116,9 @@ class MovieDetails {
     slug = json['slug'];
     year = json['year'];
     rating = json['rating'];
-    runtime = json['runtime'];
+    duration = json['runtime'];
     genres = json['genres'] != null ? json['genres'].cast<String>() : [];
-    likeCount = json['like_count'];
+    heart = json['like_count'];
     descriptionIntro = json['description_intro'];
     descriptionFull = json['description_full'];
     ytTrailerCode = json['yt_trailer_code'];
@@ -159,9 +159,9 @@ class MovieDetails {
   String? slug;
   num? year;
   num? rating;
-  num? runtime;
+  num? duration;
   List<String>? genres;
-  num? likeCount;
+  num? heart;
   String? descriptionIntro;
   String? descriptionFull;
   String? ytTrailerCode;
@@ -194,9 +194,9 @@ class MovieDetails {
     map['slug'] = slug;
     map['year'] = year;
     map['rating'] = rating;
-    map['runtime'] = runtime;
+    map['runtime'] = duration;
     map['genres'] = genres;
-    map['like_count'] = likeCount;
+    map['like_count'] = heart;
     map['description_intro'] = descriptionIntro;
     map['description_full'] = descriptionFull;
     map['yt_trailer_code'] = ytTrailerCode;
