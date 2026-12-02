@@ -1,14 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../core/services/auth_error_mapper.dart';
-import '../core/services/auth_service.dart';
-import '../core/utils/resources/app_assets.dart';
-import '../core/utils/resources/app_colors.dart';
-import '../core/utils/resources/app_routes.dart';
-import '../core/utils/validators.dart';
-import '../core/widgets/custom_button.dart';
-import '../core/widgets/custom_text_field.dart';
+import '../../core/services/auth_error_mapper.dart';
+import '../../core/services/auth_service.dart';
+import '../../core/utils/resources/app_assets.dart';
+import '../../core/utils/resources/app_colors.dart';
+import '../../core/utils/resources/app_routes.dart';
+import '../../core/utils/validators.dart';
+import '../../core/widgets/custom_button.dart';
+import '../../core/widgets/custom_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -39,11 +39,11 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
     try {
       await _authService.signInWithEmail(
-        email: _emailController.text,
+        email: _emailController.text.trim(),
         password: _passwordController.text,
       );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, '/home');
+      Navigator.pushReplacementNamed(context, AppRoutes.homeRouteName);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -63,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final credential = await _authService.signInWithGoogle();
       if (credential == null || !mounted) return;
-      Navigator.pushReplacementNamed(context, '/home');
+      Navigator.pushReplacementNamed(context, AppRoutes.homeRouteName);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

@@ -1,14 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../core/services/auth_error_mapper.dart';
-import '../core/services/auth_service.dart';
-import '../core/utils/resources/app_assets.dart';
-import '../core/utils/resources/app_colors.dart';
-import '../core/utils/resources/app_routes.dart';
-import '../core/utils/validators.dart';
-import '../core/widgets/custom_button.dart';
-import '../core/widgets/custom_text_field.dart';
+import '../../core/services/auth_error_mapper.dart';
+import '../../core/services/auth_service.dart';
+import '../../core/utils/resources/app_assets.dart';
+import '../../core/utils/resources/app_colors.dart';
+import '../../core/utils/resources/app_routes.dart';
+import '../../core/utils/validators.dart';
+import '../../core/widgets/custom_button.dart';
+import '../../core/widgets/custom_text_field.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
