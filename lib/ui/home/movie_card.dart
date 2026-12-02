@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/utils/recources/app_colors.dart';
+
+import '../../core/utils/resources/app_colors.dart';
 import '../../models/movies_model.dart';
 
 class MovieCard extends StatelessWidget {

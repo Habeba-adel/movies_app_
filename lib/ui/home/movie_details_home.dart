@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:movies_app_c20/core/utils/context_extentions.dart';
 import '../../api/movies_api.dart';
 import '../../core/cubit/cubit_details.dart';
-import '../../core/utils/recources/app_colors.dart';
+import '../../core/utils/resources/app_colors.dart';
 import '../../models/movies_model.dart';
 import '../../models/movies_postman.dart';
 import 'movie_card.dart';
