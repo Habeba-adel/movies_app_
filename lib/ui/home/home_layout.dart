@@ -9,10 +9,9 @@ import '../../core/cubit/search_cubit.dart';
 import '../../core/utils/recources/app_colors.dart';
 import '../../core/utils/recources/genres_loading.dart';
 import '../../models/movies_model.dart';
+import '../../profile/profile_cubit.dart';
 import 'explore/explore_tap.dart';
 import 'home_tap.dart';
-import 'movie_details_home.dart';
-
 
 class HomeLayout extends StatefulWidget {
   const HomeLayout({super.key});
@@ -35,6 +34,8 @@ class _HomeLayoutState extends State<HomeLayout> {
   late final MoviesCubit _exploreCubit;
   late final SearchCubit _searchCubit;
 
+  late final ProfileCubit _profileCubit;
+
   @override
   void initState() {
     super.initState();
@@ -42,6 +43,7 @@ class _HomeLayoutState extends State<HomeLayout> {
     _availableCubit = MoviesCubit(api)..loadAvailable();
     _homeGenreCubit = MoviesCubit(api);
     _exploreCubit = MoviesCubit(api);
+    _profileCubit = ProfileCubit();
     _loadGenres();
     _searchCubit = SearchCubit(MoviesRepositoryImpl(api));
   }
@@ -52,8 +54,7 @@ class _HomeLayoutState extends State<HomeLayout> {
       if (genres.isNotEmpty) {
         _genres = genres;
       }
-    } catch (_) {
-    }
+    } catch (_) {}
     if (!mounted) return;
 
     final firstGenre = _genres.isNotEmpty ? _genres.first : 'Action';
@@ -62,7 +63,7 @@ class _HomeLayoutState extends State<HomeLayout> {
       _exploreGenre = firstGenre;
     });
     _homeGenreCubit.loadGenre(_homeGenre, limit: 5);
-    _exploreCubit.loadGenre(_exploreGenre);
+
   }
 
   @override
@@ -70,6 +71,7 @@ class _HomeLayoutState extends State<HomeLayout> {
     _availableCubit.close();
     _homeGenreCubit.close();
     _exploreCubit.close();
+    _profileCubit.close();
     super.dispose();
     _searchCubit.close();
   }
@@ -88,13 +90,9 @@ class _HomeLayoutState extends State<HomeLayout> {
   }
 
   void _openDetails(Movie movie) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => MovieDetailsHome(movieId: movie.id),
-      ),
-      );
+    //movie details
   }
+
   Widget _buildTabState({
     required MoviesState state,
     required Widget Function(List<Movie> movies) onSuccess,
@@ -159,7 +157,7 @@ class _HomeLayoutState extends State<HomeLayout> {
               availableMovies: available.movies,
               genreTitle: _homeGenre,
               genreMovies: genre.movies,
-              onMovieTap:  _openDetails,
+              onMovieTap: _openDetails,
               onSeeMore: () {
                 setState(() {
                   _exploreGenre = _homeGenre;
@@ -185,7 +183,6 @@ class _HomeLayoutState extends State<HomeLayout> {
       ),
       // Explore
       BlocBuilder<MoviesCubit, MoviesState>(
-        bloc: _exploreCubit,
         builder: (_, state) => _buildTabState(
           state: state,
           onSuccess: (movies) => ExploreTab(
