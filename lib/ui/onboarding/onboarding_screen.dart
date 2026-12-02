@@ -6,7 +6,8 @@ import 'package:movies_app_c20/ui/onboarding/onboarding_model.dart';
 import 'package:movies_app_c20/ui/onboarding/text_style.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/utils/recources/app_colors.dart';
+import '../../core/utils/resources/app_colors.dart';
+
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

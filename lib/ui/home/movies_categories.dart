@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app_c20/core/utils/context_extentions.dart';
-import '../../core/utils/recources/app_colors.dart';
+import '../../core/utils/resources/app_colors.dart';
 import '../../models/movies_model.dart';
 import 'movie_card.dart';
 
